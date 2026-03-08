@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Submit Complaint</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.container h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#2a5298;
+}
+
+select,
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+    transition:0.3s;
+}
+
+select:focus,
+input:focus,
+textarea:focus{
+    border-color:#2a5298;
+    outline:none;
+    box-shadow:0 0 5px rgba(42,82,152,0.5);
+}
+
+textarea{
+    resize:none;
+    height:90px;
+}
+
+input[type="file"]{
+    border:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2a5298;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1e3c72;
+}
+
+.back-btn{
+    margin-top:10px;
+    background:#999;
+}
+
+.back-btn:hover{
+    background:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Submit Complaint</h2>
+
+<select id="area">
+<option value="College">College</option>
+<option value="Public">Public</option>
+<option value="Other">Other</option>
+</select>
+
+<input type="text" id="title" placeholder="Title" required>
+<textarea id="description" placeholder="Description" required></textarea>
+<input type="file" id="photo">
+
+<button type="button" onclick="submitComplaint()">Submit Complaint</button>
+<button class="back-btn" onclick="goBack()">Back to Dashboard</button>
+</div>
+
+<script>
+
+function submitComplaint(){
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+if(!user){
+    alert("Please login first");
+    window.location.href="login.html";
+    return;
+}
+
+const area = document.getElementById("area").value;
+const title = document.getElementById("title").value;
+const description = document.getElementById("description").value;
+const photo = document.getElementById("photo").files[0];
+
+if(!title || !description){
+    alert("Please fill all fields");
+    return;
+}
+
+const formData = new FormData();
+formData.append("user_id", user.id);
+formData.append("area", area);
+formData.append("title", title);
+formData.append("description", description);
+
+if(photo){
+    formData.append("photo", photo);
+}
+
+fetch("http://localhost:3000/submit-complaint", {
+method:"POST",
+body:formData
+})
+.then(res=>res.text())
+.then(data=>{
+alert(data);
+window.location="dashboard.html?role=user";
+})
+.catch(err=>{
+console.log(err);
+alert("Error submitting complaint");
+});
+}
+
+function goBack(){
+window.location="dashboard.html?role=user";
+}
+
+</script>
+
+</body>
+</html>

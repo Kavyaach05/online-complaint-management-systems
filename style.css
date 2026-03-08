@@ -1,0 +1,55 @@
+body{
+font-family: Arial;
+margin:0;
+background: linear-gradient(135deg,#667eea,#764ba2);
+color:white;
+}
+
+.container{
+width:350px;
+margin:100px auto;
+padding:30px;
+background:white;
+color:black;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+input,select,textarea{
+width:100%;
+margin:10px 0;
+padding:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.sidebar{
+width:200px;
+height:100vh;
+background:#222;
+position:fixed;
+padding:20px;
+}
+
+.content{
+margin-left:220px;
+padding:20px;
+}
+
+.card{
+background:white;
+color:black;
+padding:15px;
+margin:10px;
+border-radius:8px;
+}
